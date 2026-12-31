@@ -16,6 +16,19 @@ docker compose up -d --wait postgres pgadmin
 docker compose exec -T postgres psql -U warehouse_user -d softcart < warehouse/softcart_schema.sql
 ```
 
+```sh
+# Download the data.
+mkdir -p data/warehouse
+base=https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DB0321EN-SkillsNetwork/datawarehousing
+for name in DimDate DimCategory DimCountry FactSales; do
+    curl -fL -o "data/warehouse/$name.csv" "$base/$name.csv"
+done
+
+# Create and load the staging tables.
+docker compose exec -T postgres psql -U warehouse_user -d staging < warehouse/staging_schema.sql
+./warehouse/load_staging.sh
+```
+
 Open pgAdmin at <http://localhost:5050>. Log in as `admin@example.com` with
 `PGADMIN_PASSWORD`, then connect to "SoftCart warehouse" with `POSTGRES_PASSWORD`.
 
