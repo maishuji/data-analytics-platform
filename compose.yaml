@@ -105,7 +105,31 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
       POSTGRES_DB: sales_production
 
+  # Local all-in-one Airflow. The first start creates an "admin" user with a random password.
+  airflow:
+    image: apache/airflow:3.0.6
+    profiles: ["airflow"]
+    command: ["standalone"]
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      # Keep the generated password in the volume, next to Airflow's own database.
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/admin_password.json
+    volumes:
+      - airflow_data:/opt/airflow
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - ./airflow/tests:/opt/airflow/tests:ro
+      - ./data/weblog:/data/weblog:ro
+    ports:
+      - "127.0.0.1:${AIRFLOW_PORT:-8081}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--output", "/dev/null", "http://127.0.0.1:8080/api/v2/monitor/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 90s
+
 volumes:
+  airflow_data:
   mongo_data:
   mysql_data:
   pgadmin_data:
