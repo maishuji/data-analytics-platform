@@ -41,7 +41,9 @@ Part 1 is complete. It stores the sales transactions in `sales.sales_data`:
 | `indexes.sql` | Creates and lists the `ts` index on `timestamp` |
 | `datadump.sh` | Exports the table to `dumps/sales_data.sql` |
 
-The later parts (MongoDB, PostgreSQL warehouse, dashboard, pipelines and Spark) are not implemented yet.
+Part 2 is complete. It stores the product catalog in MongoDB: see [nosql/README.md](nosql/README.md).
+
+The later parts (PostgreSQL warehouse, dashboard, pipelines and Spark) are not implemented yet.
 
 The images use the MySQL 8.4 LTS and phpMyAdmin 5.2 release lines, rather than the course lab's MySQL 8.0.22 and phpMyAdmin 5.0.4. These tags may receive updates; they are not immutable digest pins. Record actual runtime versions when collecting lab evidence.
 
