@@ -29,6 +29,11 @@ docker compose exec -T postgres psql -U warehouse_user -d staging < warehouse/st
 ./warehouse/load_staging.sh
 ```
 
+```sh
+# Run the grouping sets, rollup and cube queries.
+docker compose exec -T postgres psql -U warehouse_user -d staging < warehouse/queries.sql
+```
+
 Open pgAdmin at <http://localhost:5050>. Log in as `admin@example.com` with
 `PGADMIN_PASSWORD`, then connect to "SoftCart warehouse" with `POSTGRES_PASSWORD`.
 
