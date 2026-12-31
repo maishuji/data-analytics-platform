@@ -1,6 +1,5 @@
 -- Improved schema for the staging database, matching the supplied CSV files.
--- The course script cannot run as supplied: it has no statement separators and
--- declares "Ordered" but uses orderid as the primary key.
+-- It follows the course script, with foreign keys and required columns added.
 BEGIN;
 
 CREATE TABLE "DimDate" (

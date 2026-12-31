@@ -93,9 +93,10 @@ supplied sales file has no item column.
 
 - The load runs in one transaction: if any row is invalid, no table is filled.
 - The schema scripts run once, and the load refuses to run twice.
-- The course's own staging script cannot run as supplied: it has no statement separators,
-  and the fact table's key names a missing column. `staging_schema.sql` fixes both and
-  adds foreign keys.
+- `staging_schema.sql` follows the course's schema, with foreign keys and required columns
+  added.
+- The course publishes two copies of `DimDate.csv`. The one in its `data/` folder has day
+  and month swapped in 264 dates, so this project uses the correct copy.
 - After loading new sales, refresh the view:
   `REFRESH MATERIALIZED VIEW total_sales_per_country;`
 - The services are in the `warehouse` Compose profile. To remove their containers, run
