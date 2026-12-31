@@ -3,6 +3,8 @@ name: data-analytics-platform
 services:
   mysql:
     image: mysql:8.4
+    # Needed by load_sales.sh, which streams the CSV from the client.
+    command: ["--local-infile=ON"]
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
       MYSQL_DATABASE: sales

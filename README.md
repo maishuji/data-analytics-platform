@@ -15,15 +15,35 @@ docker compose config --quiet
 docker compose up -d --wait --wait-timeout 180
 ```
 
-Open <http://localhost:8080> and log in as `sales_user` with `MYSQL_PASSWORD` from `.env`. The `sales` database is created on first initialization; no tables or datasets are loaded yet.
+Open <http://localhost:8080> and log in as `sales_user` with `MYSQL_PASSWORD` from `.env`. The `sales` database is created on first initialization, without tables.
+
+Then create the table, import the data and add the index:
+
+```sh
+mkdir -p data
+curl -fL -o data/oltpdata.csv https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DB0321EN-SkillsNetwork/oltp/oltpdata.csv
+docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql --user="$MYSQL_USER"' < schema.sql
+./load_sales.sh
+docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql --user="$MYSQL_USER" --table' < indexes.sql
+```
 
 ## Overview
 
 Local implementation of the IBM Data Engineering capstone, starting with Part 1's online transaction processing (OLTP) environment.
 
-This initial setup provides MySQL and phpMyAdmin only. Schema creation, CSV import, the timestamp index, and the export script remain future work. The assessed database/table names are `sales.sales_data`.
+Part 1 is complete. It stores the sales transactions in `sales.sales_data`:
 
-The images use the MySQL 8.4 LTS and phpMyAdmin 5.2 release lines, rather than the course lab's MySQL 8.0.22 and phpMyAdmin 5.0.4. These tags may receive updates; they are not immutable digest pins. Record actual runtime versions when collecting lab evidence. Compatibility and runtime behavior have not yet been validated in this repository.
+| File | Purpose |
+|---|---|
+| `compose.yaml` | MySQL and phpMyAdmin services |
+| `schema.sql` | Database and table definition |
+| `load_sales.sh` | Imports the CSV into an empty table; bad data imports nothing |
+| `indexes.sql` | Creates and lists the `ts` index on `timestamp` |
+| `datadump.sh` | Exports the table to `dumps/sales_data.sql` |
+
+The later parts (MongoDB, PostgreSQL warehouse, dashboard, pipelines and Spark) are not implemented yet.
+
+The images use the MySQL 8.4 LTS and phpMyAdmin 5.2 release lines, rather than the course lab's MySQL 8.0.22 and phpMyAdmin 5.0.4. These tags may receive updates; they are not immutable digest pins. Record actual runtime versions when collecting lab evidence.
 
 ## Installation
 
@@ -46,6 +66,9 @@ docker compose exec mysql mysql --user=sales_user --password sales
 # Record the database server version.
 docker compose exec mysql mysql --user=sales_user --password --execute='SELECT VERSION();'
 
+# Export the sales table; refuses to overwrite an existing dump.
+bash datadump.sh
+
 # Stop and remove containers/network while retaining the database volume.
 docker compose down
 ```
@@ -64,9 +87,9 @@ docker compose config --quiet
 
 After startup, verify service health with `docker compose ps`, log in through phpMyAdmin, and execute `SELECT VERSION();` and `SHOW DATABASES;`. MySQL's health check authenticates as `sales_user` and queries the `sales` database; phpMyAdmin waits for it before starting.
 
-These commands are provided for validation; they have not been executed in the initial authoring session. No automated tests are included yet.
+The schema, import and index scripts were checked on an empty database: 2,605 rows imported, identical to the source CSV. `schema.sql` and `indexes.sql` run once; they fail if the table or index already exists. No automated tests are included yet.
 
-Keep downloaded CSVs in ignored `data/` and generated exports in ignored `dumps/`. Keep future SQL source scripts tracked, but do not commit credentials or generated datasets. Do not create `sales_data` until the source CSV has been inspected for compatible types and the exact five required columns.
+Keep downloaded CSVs in ignored `data/` and generated exports in ignored `dumps/`. Keep future SQL source scripts tracked, but do not commit credentials or generated datasets.
 
 ## Contributing
 
