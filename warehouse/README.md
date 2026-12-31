@@ -34,6 +34,11 @@ docker compose exec -T postgres psql -U warehouse_user -d staging < warehouse/st
 docker compose exec -T postgres psql -U warehouse_user -d staging < warehouse/queries.sql
 ```
 
+```sh
+# Create and show the total sales per country.
+docker compose exec -T postgres psql -U warehouse_user -d staging < warehouse/sales_per_country.sql
+```
+
 Open pgAdmin at <http://localhost:5050>. Log in as `admin@example.com` with
 `PGADMIN_PASSWORD`, then connect to "SoftCart warehouse" with `POSTGRES_PASSWORD`.
 
@@ -83,3 +88,15 @@ classDiagram
 One fact row is one order. The date dimension supports yearly, quarterly, monthly,
 daily and weekday reports. The `staging` schema has no item dimension, because the
 supplied sales file has no item column.
+
+## Good to know
+
+- The load runs in one transaction: if any row is invalid, no table is filled.
+- The schema scripts run once, and the load refuses to run twice.
+- The course's own staging script cannot run as supplied: it has no statement separators,
+  and the fact table's key names a missing column. `staging_schema.sql` fixes both and
+  adds foreign keys.
+- After loading new sales, refresh the view:
+  `REFRESH MATERIALIZED VIEW total_sales_per_country;`
+- The services are in the `warehouse` Compose profile. To remove their containers, run
+  `docker compose --profile warehouse down`.

@@ -8,7 +8,7 @@ Install Docker Engine or Docker Desktop with the Docker Compose v2 plugin, then 
 cp .env.example .env
 ```
 
-Edit `.env` and replace both password placeholders with distinct strong passwords before starting services. Do not commit this file.
+Edit `.env` and replace the password placeholders with distinct strong passwords before starting services. Do not commit this file.
 
 ```sh
 docker compose config --quiet
@@ -43,7 +43,9 @@ Part 1 is complete. It stores the sales transactions in `sales.sales_data`:
 
 Part 2 is complete. It stores the product catalog in MongoDB: see [nosql/README.md](nosql/README.md).
 
-The later parts (PostgreSQL warehouse, dashboard, pipelines and Spark) are not implemented yet.
+Part 3 is a PostgreSQL sales warehouse, with a star schema and aggregation queries: see [warehouse/README.md](warehouse/README.md).
+
+The later parts (dashboard, pipelines and Spark) are not implemented yet.
 
 The images use the MySQL 8.4 LTS and phpMyAdmin 5.2 release lines, rather than the course lab's MySQL 8.0.22 and phpMyAdmin 5.0.4. These tags may receive updates; they are not immutable digest pins. Record actual runtime versions when collecting lab evidence.
 
