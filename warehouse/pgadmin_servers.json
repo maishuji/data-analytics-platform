@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "SoftCart warehouse",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "softcart",
+      "Username": "warehouse_user",
+      "SSLMode": "prefer"
+    }
+  }
+}
