@@ -49,7 +49,7 @@ Part 4 is a sales dashboard in Looker Studio: see [dashboard/README.md](dashboar
 
 Part 5 has two pipelines: an incremental MySQL to PostgreSQL sync, see [etl/README.md](etl/README.md), and an Airflow web log pipeline, see [airflow/README.md](airflow/README.md).
 
-The last part (Spark) is not implemented yet.
+Part 6 analyses search terms and predicts sales with Spark: see [spark/README.md](spark/README.md).
 
 The images use the MySQL 8.4 LTS and phpMyAdmin 5.2 release lines, rather than the course lab's MySQL 8.0.22 and phpMyAdmin 5.0.4. These tags may receive updates; they are not immutable digest pins. Record actual runtime versions when collecting lab evidence.
 
