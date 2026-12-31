@@ -27,6 +27,9 @@ done
 # Create and load the staging tables.
 docker compose exec -T postgres psql -U warehouse_user -d staging < warehouse/staging_schema.sql
 ./warehouse/load_staging.sh
+
+# Show the first five rows of each table.
+docker compose exec -T postgres psql -U warehouse_user -d staging < warehouse/first_rows.sql
 ```
 
 ```sh
