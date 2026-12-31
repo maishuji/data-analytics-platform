@@ -45,7 +45,9 @@ Part 2 is complete. It stores the product catalog in MongoDB: see [nosql/README.
 
 Part 3 is a PostgreSQL sales warehouse, with a star schema and aggregation queries: see [warehouse/README.md](warehouse/README.md).
 
-The later parts (dashboard, pipelines and Spark) are not implemented yet.
+Part 4 is a sales dashboard in Looker Studio: see [dashboard/README.md](dashboard/README.md).
+
+The later parts (pipelines and Spark) are not implemented yet.
 
 The images use the MySQL 8.4 LTS and phpMyAdmin 5.2 release lines, rather than the course lab's MySQL 8.0.22 and phpMyAdmin 5.0.4. These tags may receive updates; they are not immutable digest pins. Record actual runtime versions when collecting lab evidence.
 
